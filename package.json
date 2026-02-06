@@ -1,0 +1,85 @@
+{
+  "name": "todo-app",
+  "version": "1.0.0",
+  "description": "Professional Offline Todo Application",
+  "main": "src/main/main.js",
+  "scripts": {
+    "dev:renderer": "cd src/renderer && npx vite --port 5173",
+    "dev:main": "electron .",
+    "dev": "concurrently \"npm run dev:renderer\" \"sleep 3 && npm run dev:main\"",
+    "build:renderer": "cd src/renderer && npx vite build",
+    "build:win": "npm run build:renderer && electron-builder --win",
+    "build:mac": "npm run build:renderer && electron-builder --mac",
+    "build:linux": "npm run build:renderer && electron-builder --linux",
+    "build:all": "npm run build:renderer && electron-builder --win --mac"
+  },
+  "build": {
+    "appId": "com.todoapp.desktop",
+    "productName": "Todo App",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/main/**/*",
+      "src/renderer/dist/**/*",
+      "node_modules/**/*",
+      "!node_modules/.cache"
+    ],
+    "extraResources": [
+      {
+        "from": "node_modules/sql.js/dist/sql-wasm.wasm",
+        "to": "sql-wasm.wasm"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/icon.ico"
+    },
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        }
+      ],
+      "icon": "assets/icon.icns",
+      "category": "public.app-category.productivity"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": true,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  },
+  "keywords": [
+    "todo",
+    "electron",
+    "react",
+    "offline"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^5.2.1",
+    "cors": "^2.8.6",
+    "sql.js": "^1.13.0",
+    "uuid": "^13.0.0"
+  },
+  "devDependencies": {
+    "electron-builder": "^26.7.0",
+    "concurrently": "^9.2.1",
+    "electron": "^40.2.1"
+  }
+}
